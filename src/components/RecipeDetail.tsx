@@ -6,6 +6,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Badge } from '@/components/ui/badge'
+import { InlineMarkdown } from '@/components/InlineMarkdown'
 import { Separator } from '@/components/ui/separator'
 import {
   Table,
@@ -66,8 +67,12 @@ export function RecipeDetail({
               <TableBody>
                 {recipe.ingredients.map((ing, i) => (
                   <TableRow key={i}>
-                    <TableCell className="break-words">{ing.name}</TableCell>
-                    <TableCell className="text-right break-words">{ing.amount}</TableCell>
+                    <TableCell className="break-words">
+                      <InlineMarkdown text={ing.name} />
+                    </TableCell>
+                    <TableCell className="text-right break-words">
+                      <InlineMarkdown text={ing.amount} />
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -85,7 +90,9 @@ export function RecipeDetail({
                   <span className="bg-primary text-primary-foreground flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm font-medium">
                     {i + 1}
                   </span>
-                  <span className="text-sm leading-relaxed">{step}</span>
+                  <span className="text-sm leading-relaxed">
+                    <InlineMarkdown text={step} />
+                  </span>
                 </li>
               ))}
             </ol>
@@ -98,7 +105,7 @@ export function RecipeDetail({
               <div>
                 <h3 className="mb-2 font-medium">注意事项</h3>
                 <p className="bg-muted text-muted-foreground rounded-md p-3 text-sm">
-                  {recipe.tips}
+                  <InlineMarkdown text={recipe.tips} />
                 </p>
               </div>
             </>
