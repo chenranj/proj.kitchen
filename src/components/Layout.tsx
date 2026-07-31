@@ -111,7 +111,7 @@ export function Layout({ children }: { children: ReactNode }) {
       {children}
 
       <footer className="text-muted-foreground mt-16 border-t py-6 text-center text-sm space-y-1">
-        <p>&copy; {new Date().getFullYear()} Cupparoma Inc. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Samyin Inc. All rights reserved.</p>
         <p className="text-xs">
           部分菜谱数据来自{' '}
           <a
